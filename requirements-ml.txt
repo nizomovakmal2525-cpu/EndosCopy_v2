@@ -1,0 +1,4 @@
+-r requirements.txt
+torch
+transformers>=4.53,<5
+chromadb>=1.0,<2

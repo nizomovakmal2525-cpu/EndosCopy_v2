@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: ruff check app tests main.py
+      - run: pytest -q --cov=app --cov-report=term-missing
+      - run: DATABASE_URL=sqlite:///migration_ci.db alembic upgrade head
+      - run: python scripts/seed_demo.py
+      - name: Start application
+        run: |
+          python -m uvicorn main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/health/ready && break
+            sleep 1
+          done
+      - run: npm run test:ui
+      - run: docker build -t endoscan:test .

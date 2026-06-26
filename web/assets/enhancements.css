@@ -1,0 +1,42 @@
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121916;
+    --surface: #1b2420;
+    --surface-2: #25312c;
+    --text: #edf4f1;
+    --muted: #aebdb6;
+    --line: #35423c;
+    --primary: #45a2a2;
+    --primary-strong: #5fb7b7;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121916;
+  --surface: #1b2420;
+  --surface-2: #25312c;
+  --text: #edf4f1;
+  --muted: #aebdb6;
+  --line: #35423c;
+  --primary: #45a2a2;
+  --primary-strong: #5fb7b7;
+}
+
+.sidebar-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.sidebar-tools select,
+.sidebar-tools button {
+  min-width: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.sidebar-tools option {
+  color: #111;
+}

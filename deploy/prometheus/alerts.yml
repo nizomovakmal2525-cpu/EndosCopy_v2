@@ -1,0 +1,80 @@
+groups:
+  - name: endoscan-security-and-capacity
+    rules:
+      - alert: HighHostCPU
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Host CPU usage is above 90 percent
+
+      - alert: HighHostMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Host memory usage is above 90 percent
+
+      - alert: DiskUsageHigh
+        expr: (1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) * 100 > 85
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: Disk usage is above 85 percent
+
+      - alert: TooManyServerErrors
+        expr: sum(increase(endoscan_http_requests_total{status=~"5.."}[5m])) >= 20
+        labels:
+          severity: critical
+        annotations:
+          summary: At least 20 HTTP 5xx responses occurred in five minutes
+
+      - alert: APIRequestSpike
+        expr: sum(rate(endoscan_http_requests_total[1m])) * 60 > 300
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: API request volume exceeded 300 requests per minute
+
+      - alert: UploadAnalysisSpike
+        expr: sum(rate(endoscan_http_requests_total{path="/api/v1/doctor/analyses",method="POST"}[5m])) * 60 > 20
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Doctor upload and analysis volume is unusually high
+
+      - alert: AIEndpointErrors
+        expr: sum(increase(endoscan_http_requests_total{path=~".*(analyses|ai-advice).*",status=~"5.."}[5m])) > 5
+        labels:
+          severity: critical
+        annotations:
+          summary: AI endpoints are returning repeated server errors
+
+      - alert: PostgreSQLConnectionsNearLimit
+        expr: sum(pg_stat_activity_count) / pg_settings_max_connections * 100 > 85
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: PostgreSQL connections are above 85 percent of max_connections
+
+      - alert: RedisUnavailable
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Redis exporter reports Redis unavailable
+
+      - alert: CeleryWorkersUnavailable
+        expr: celery_workers < 1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: No Celery worker is available

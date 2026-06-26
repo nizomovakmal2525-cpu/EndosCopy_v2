@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>EndoScan AI</title>
+    <link rel="stylesheet" href="/assets/app.css">
+    <link rel="stylesheet" href="/assets/enhancements.css">
+  </head>
+  <body>
+    <div id="login-view" class="auth-shell">
+      <main class="auth-panel">
+        <div class="brand-lockup">
+          <span class="brand-mark">ES</span>
+          <div><h1>EndoScan AI</h1><p>Clinical operations</p></div>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label>Username<input name="username" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <label>MFA code<input name="mfa_code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+          <button type="submit" class="primary">Kirish</button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+      </main>
+    </div>
+
+    <div id="app-view" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-lockup compact">
+          <span class="brand-mark">ES</span>
+          <div><strong>EndoScan AI</strong><small id="role-label"></small></div>
+        </div>
+        <nav id="navigation" aria-label="Asosiy navigatsiya"></nav>
+        <div class="sidebar-footer">
+          <span id="user-name"></span>
+          <button id="logout-button" type="button">Chiqish</button>
+        </div>
+      </aside>
+      <main class="workspace">
+        <header class="topbar">
+          <button id="menu-button" type="button" aria-label="Navigatsiyani ochish">Menu</button>
+          <div><h1 id="page-title">Dashboard</h1><p id="page-context"></p></div>
+          <span id="connection-status" class="status-dot">Online</span>
+        </header>
+        <section id="alert-region" aria-live="polite"></section>
+        <section id="content" class="content"></section>
+      </main>
+    </div>
+
+    <dialog id="modal">
+      <form method="dialog" class="dialog-header">
+        <h2 id="modal-title"></h2>
+        <button value="cancel" aria-label="Yopish">X</button>
+      </form>
+      <div id="modal-body"></div>
+    </dialog>
+
+    <script src="/assets/csrf.js"></script>
+    <script src="/assets/app.js"></script>
+    <script src="/assets/quality.js"></script>
+    <script src="/assets/settings.js"></script>
+    <script src="/assets/theme.js"></script>
+  </body>
+</html>

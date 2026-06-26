@@ -1,0 +1,11 @@
+services:
+  celery_beat:
+    build: .
+    env_file: .env.production
+    command: celery -A app.workers.celery_app beat --loglevel=INFO
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
